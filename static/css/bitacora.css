@@ -1,0 +1,34 @@
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+        }
+        .bg-cgti-header {
+            background: linear-gradient(90deg, #182b49 0%, #2980b9 100%);
+        }
+        /* Personalización del scroll de la tabla */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    
+
+/* Estilos originalmente declarados en HTML. */
+.bs-inline-1 {height: 80px;}
+
+@media(max-width:760px){
+ body:has(.bs-navegacion){height:auto;min-height:100vh;overflow:auto}
+ body:has(.bs-navegacion)>div.flex.flex-1{flex-direction:column;overflow:visible}
+ body:has(.bs-navegacion)>div.flex.flex-1>aside{width:100%;max-height:none}
+ body:has(.bs-navegacion)>div.flex.flex-1>main{overflow:auto;min-width:100%}
+}

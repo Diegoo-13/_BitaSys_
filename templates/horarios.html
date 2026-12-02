@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horarios Semanales - CGTI</title>
+<!-- Biblioteca para importar archivos Excel -->
+<script src="{{ url_for('static', filename='vendor/xlsx-0.18.5.full.min.js') }}"></script>
+
+<link href="{{ url_for('static', filename='css/horarios.css') }}" rel="stylesheet"/><link href="{{ url_for('static', filename='css/comun.css') }}" rel="stylesheet"/></head>
+<body><nav aria-label="Navegación de BitaSys" class="bs-navegacion"><a class="bs-marca" href="../index.html">BitaSys · CGTI</a><div class="bs-enlaces"><a href="../index.html">Inicio</a><a href="acceso-alumno.html">Acceso alumno</a><a href="sesiones.html">Sesiones</a><a href="usuarios.html">Usuarios</a><a href="equipos.html">Equipos</a><a aria-current="page" href="horarios.html">Horarios</a><a href="laboratorios.html">Laboratorios</a><a href="software.html">Software</a><a href="bitacora.html">Bitácora</a></div></nav>
+<header>
+<div>
+<h1>Horarios Semanales de Laboratorios</h1>
+<p>Consulta e importación de horarios por laboratorio</p>
+</div>
+<div class="usuario" id="usuarioTexto">Usuario: Invitado</div>
+</header>
+<main>
+<section class="filtros">
+<label for="laboratorio">Laboratorio:</label>
+<select id="laboratorio">
+<option value="Laboratorio 1">Laboratorio 1</option>
+<option value="Laboratorio 2">Laboratorio 2</option>
+<option value="Laboratorio 3">Laboratorio 3</option>
+<option value="Laboratorio 4">Laboratorio 4</option>
+</select>
+<label for="dia">Día:</label>
+<select id="dia">
+<option value="Todos">Todos</option>
+<option value="Lunes">Lunes</option>
+<option value="Martes">Martes</option>
+<option value="Miércoles">Miércoles</option>
+<option value="Jueves">Jueves</option>
+<option value="Viernes">Viernes</option>
+<option value="Sábado">Sábado</option>
+</select>
+<span aria-live="polite" id="mensaje" role="status"></span>
+</section>
+<section class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Lunes</th>
+<th>Martes</th>
+<th>Miércoles</th>
+<th>Jueves</th>
+<th>Viernes</th>
+<th>Sábado</th>
+</tr>
+</thead>
+<tbody id="tablaHorarios"></tbody>
+</table>
+<div class="contador" id="contador">Horarios: 0 bloques</div>
+</section>
+<section class="acciones">
+<label class="boton-archivo" for="archivoExcel">
+            Importar Excel
+        </label>
+<input accept=".xls,.xlsx" id="archivoExcel" type="file"/>
+<button class="btn-rojo" id="eliminarHorario">
+            Eliminar horario
+        </button>
+<button class="btn-azul" id="regresar">
+            Regresar
+        </button>
+</section>
+<p class="ayuda">
+        Importa tu archivo Excel (.xls/.xlsx) |
+        Presiona F5 para refrescar la tabla.
+        Selecciona una celda verde para eliminar un horario.
+    </p>
+</main>
+<footer>
+    CGTI | Sistema de gestión de horarios semanales
+</footer>
+<dialog id="confirmacion">
+<h2>Confirmar eliminación</h2>
+<p>¿Deseas eliminar este horario?</p>
+<div id="detalleHorario"></div>
+<div class="dialog-acciones">
+<button class="btn-azul" id="cancelarEliminar">Cancelar</button>
+<button class="btn-rojo" id="confirmarEliminar">Sí, eliminar</button>
+</div>
+</dialog>
+
+<script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/horarios.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script></body>
+</html>

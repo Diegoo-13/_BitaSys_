@@ -1,0 +1,8 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ titulo }} · BitaSys</title><link rel="stylesheet" href="{{ url_for('static',filename='css/extra-flask.css') }}"></head>
+<body class="pagina-extra fondo-aviso">
+<div class="modal-fondo"><div class="modal-caja" role="alertdialog" aria-modal="true" aria-labelledby="tituloAviso" aria-describedby="textoAviso">
+<div class="modal-icono" aria-hidden="true">{{ icono }}</div>
+<h1 id="tituloAviso">{{ titulo }}</h1>
+<p id="textoAviso">{{ mensaje }}</p>
+<div class="modal-acciones"><a class="boton-enlace" href="{{ boton[1] }}">{{ boton[0] }}</a>{% if boton[1] != '/login' %}<a class="boton-enlace claro" href="javascript:history.back()">Regresar</a>{% endif %}</div>
+</div></div></body></html>

@@ -1,0 +1,52 @@
+:root{--azul:#153b5e;--turquesa:#1da697;--claro:#f3f6f9;--texto:#233548}
+*{box-sizing:border-box}
+body.pagina-extra{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--claro);color:var(--texto)}
+.pagina-extra header{background:var(--azul);color:#fff;padding:24px clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagina-extra header h1{margin:0;font-size:25px}
+.pagina-extra header p{margin:4px 0 0;color:#dce6f0}
+.pagina-extra nav a{color:#fff;display:inline-block;padding:7px 11px;text-decoration:none;border:1px solid #fff8;border-radius:7px;margin:3px}
+.pagina-extra main{max-width:1100px;margin:28px auto;padding:0 18px}
+.panel{padding:25px;background:white;border-radius:12px;box-shadow:0 5px 20px #18334d11;margin-bottom:19px}
+.panel h2{margin-top:0;font-size:21px}
+.formulario{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;align-items:end}
+label{display:block;font-weight:600;font-size:14px}
+input,select,textarea{margin-top:7px;width:100%;padding:12px;border:1px solid #a8b8c9;border-radius:7px;font:inherit;background:white}
+button{padding:12px 17px;border:0;border-radius:7px;background:#198679;color:white;cursor:pointer;font-weight:700}
+button:hover{filter:brightness(.95)}button.secundario{background:#234b70}
+table{width:100%;border-collapse:collapse;margin-top:17px}td,th{text-align:left;padding:11px;border-bottom:1px solid #d4dee7;font-size:14px}th{background:#edf3f8}
+.aviso{padding:11px 15px;margin-top:15px;background:#edf9f7;border-left:4px solid #1d978a;border-radius:4px}
+.aviso.error{background:#fff0f0;border-color:#b33535;color:#892626}
+.ayuda{color:#566b7c;font-size:14px;line-height:1.6}
+.login-centrado{max-width:440px;margin:7vh auto}.login-centrado .panel{padding:28px}.login-centrado input{margin-bottom:16px}
+footer{max-width:1100px;margin:20px auto;padding:20px;color:#6d7b87;font-size:12px}
+@media(max-width:700px){.panel{padding:16px}table{display:block;overflow:auto}}
+/* ---- Login / registro ---- */
+.login-centrado.ancho{max-width:700px}
+.centrado{text-align:center}.pequeno{font-size:12.5px}
+.login-centrado .panel h2{text-align:center;margin-bottom:6px}
+.campo{margin-bottom:14px}.campo input,.campo select{margin-bottom:0}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.rejilla .completo{grid-column:1/-1}
+.acciones{display:flex;justify-content:center;margin-top:6px}
+.btn-principal{width:100%;min-height:46px;font-size:16px}
+.separador{display:flex;align-items:center;gap:12px;color:#6d7b87;font-size:13px;margin:22px 0 16px}
+.separador::before,.separador::after{content:"";flex:1;border-top:1px solid #d4dee7}
+.acciones-dobles{display:flex;gap:12px;justify-content:center;align-items:stretch}
+.acciones-dobles>*{flex:1 1 0;margin:0}
+.boton-enlace{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;padding:10px 14px;border:2px solid #234b70;border-radius:7px;background:#234b70;color:#fff;font:inherit;font-weight:700;font-size:15px;text-align:center;text-decoration:none;cursor:pointer}
+.boton-enlace:hover{filter:brightness(1.12)}
+.boton-enlace.claro{background:#fff;color:#234b70}
+.login-centrado form button.boton-enlace{width:100%}
+.login-centrado .panel{padding:28px}
+@media(max-width:560px){.rejilla{grid-template-columns:1fr}.acciones-dobles{flex-direction:column}}
+/* ---- Ventana de aviso (403/404) ---- */
+.fondo-aviso{min-height:100vh;background:#e9eef3}
+.modal-fondo{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(21,59,94,.55);padding:18px}
+.modal-caja{background:#fff;border-radius:14px;box-shadow:0 12px 40px #0004;max-width:430px;width:100%;padding:30px 26px;text-align:center}
+.modal-icono{font-size:44px;line-height:1}
+.modal-caja h1{margin:12px 0 8px;font-size:24px;color:#153b5e}
+.modal-caja p{margin:0 0 22px;color:#425668;line-height:1.55}
+.modal-acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal-acciones .boton-enlace{width:auto;flex:1 1 140px}
+.pagina-extra .login-centrado{max-width:490px;margin:6vh auto}
+.pagina-extra .login-centrado.ancho{max-width:700px;margin:4vh auto}

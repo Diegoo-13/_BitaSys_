@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BitaSys · Panel principal</title><link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"></head>
+<body>
+  <header class="cabecera"><div class="logotipo">UTNG <span>· CGTI</span></div><div class="centro"><h1>CENTRO GLOBAL DE TECNOLOGÍAS DE LA INFORMACIÓN</h1><p>Sistema Integral de Gestión y Bitácoras · BitaSys</p></div><div class="logotipo fantasma"></div></header>
+  <div class="aplicacion">
+    <aside class="lateral"><div class="menu">
+      <a class="activo" href="index.html">⌂ <span>Inicio</span></a>
+      <a href="vistas/acceso-alumno.html">▣ <span>Acceso de alumnos</span></a>
+      <a href="vistas/sesiones.html">◷ <span>Entrada / salida</span></a>
+      <a href="vistas/usuarios.html">♙ <span>Usuarios</span></a>
+      <a href="vistas/registro-usuario.html">＋ <span>Nuevo usuario</span></a>
+      <a href="vistas/equipos.html">▤ <span>Equipos</span></a>
+      <a href="vistas/horarios.html">▦ <span>Horarios</span></a>
+      <a href="vistas/laboratorios.html">⌂ <span>Laboratorios</span></a>
+      <a href="vistas/software.html">⌘ <span>Software</span></a>
+      <a href="vistas/reservas.html">▦ <span>Reservas</span></a>
+      <a href="vistas/reportes.html">▣ <span>Reportes</span></a>
+      <a href="vistas/bitacora.html">▣ <span>Bitácora</span></a>
+      
+    </div><button id="salir" class="salir">↪ Cerrar sesión</button></aside>
+    <main class="contenido">
+      <section class="bienvenida"><div class="eyebrow">PANEL DE CONTROL</div><h2 id="lblBienvenida">Bienvenido a BitaSys</h2><span id="lblRol" class="chip">ALUMNO</span><p>Elige un módulo para comenzar. Los registros se almacenan en SQL Server mediante Flask.</p>
+      <div class="roles" aria-label="Vista previa de roles"><span>Vista previa:</span><button data-rol="alumno">Alumno</button><button data-rol="admin">Administrador</button><button data-rol="observador">Observador</button></div></section>
+      <div id="panelDinamico" class="tarjetas"></div>
+      <section class="pie"><strong>¿Primera vez aquí?</strong> Puedes probar el <a href="vistas/acceso-alumno.html">acceso de alumnos</a>, dar de alta un <a href="vistas/registro-usuario.html">nuevo usuario</a> o consultar la <a href="vistas/bitacora.html">bitácora</a>.</section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/dashboard.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script>
+</body></html>

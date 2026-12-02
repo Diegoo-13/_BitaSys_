@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CGTI - Control de Laboratorios y Horarios</title>
+
+<link href="{{ url_for('static', filename='css/sesiones.css') }}" rel="stylesheet"/><link href="{{ url_for('static', filename='css/comun.css') }}" rel="stylesheet"/></head>
+<body><nav aria-label="Navegación de BitaSys" class="bs-navegacion"><a class="bs-marca" href="../index.html">BitaSys · CGTI</a><div class="bs-enlaces"><a href="../index.html">Inicio</a><a href="acceso-alumno.html">Acceso alumno</a><a aria-current="page" href="sesiones.html">Sesiones</a><a href="usuarios.html">Usuarios</a><a href="equipos.html">Equipos</a><a href="horarios.html">Horarios</a><a href="laboratorios.html">Laboratorios</a><a href="software.html">Software</a><a href="bitacora.html">Bitácora</a></div></nav>
+<header class="barra-superior">
+<!-- Sustituye este bloque por tu logo_utng.png si lo tienes. -->
+<div class="logo">UTNG</div>
+<div>
+<h1>REGISTRO Y CONTROL DE SESIONES</h1>
+<p>Entrada, salida y disponibilidad de equipos por laboratorio</p>
+</div>
+</header>
+<main class="contenedor">
+<div class="contenido">
+<!-- FORMULARIO DE REGISTRO -->
+<section class="panel formulario">
+<div class="encabezado-formulario">
+<h2>Registro de Sesión</h2>
+<p id="usuarioTexto">Alumno de demostración (100001)</p>
+</div>
+<div class="campo">
+<label for="laboratorio">Laboratorio:</label>
+<select id="laboratorio">
+<option value="Laboratorio 1">Laboratorio 1</option>
+<option value="Laboratorio 2">Laboratorio 2</option>
+<option value="Laboratorio 3">Laboratorio 3</option>
+<option value="Laboratorio de Redes">Laboratorio de Redes</option>
+</select>
+</div>
+<div class="campo">
+<label for="equipo">Equipo:</label>
+<select id="equipo"></select>
+</div>
+<div class="info">
+<div class="estado neutro" id="estadoEquipo">
+                    Buscando estado...
+                </div>
+<div class="sesion-info" id="sesionInfo">
+                    Sin sesión activa
+                </div>
+<div class="estado-lab" id="estadoLaboratorio">
+                    Estado del laboratorio: Libre
+                </div>
+</div>
+<div class="software">
+<h3>Software disponible en este laboratorio:</h3>
+<div class="lista-software" id="listaSoftware">
+                    Cargando...
+                </div>
+</div>
+<div class="campo">
+<label for="proposito">Propósito de Uso:</label>
+<textarea id="proposito" placeholder="Describe brevemente el motivo de uso..." rows="3"></textarea>
+</div>
+<hr class="separador"/>
+<div class="botones">
+<button class="btn-entrada" id="btnEntrada">
+                    Registrar Entrada
+                </button>
+<button class="btn-salida" disabled="" id="btnSalida">
+                    Registrar Salida
+                </button>
+<button class="btn-regresar" id="btnRegresar">
+                    Regresar
+                </button>
+</div>
+<p aria-live="polite" class="mensaje" id="mensaje" role="status"></p>
+<div class="aviso-demo">
+<strong>Modo demostración:</strong> los equipos, programas y
+                horarios incluidos son datos de ejemplo. Esta página no se
+                conecta automáticamente con la base de datos de tu proyecto Java.
+            </div>
+</section>
+<!-- TABLA DE HORARIOS -->
+<section class="panel">
+<div class="tabla-titulo">
+                Programación Semanal del Laboratorio
+            </div>
+<div class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Lunes</th>
+<th>Martes</th>
+<th>Miércoles</th>
+<th>Jueves</th>
+<th>Viernes</th>
+<th>Sábado</th>
+</tr>
+</thead>
+<tbody id="tablaHorarios"></tbody>
+</table>
+</div>
+<div class="pie-tabla" id="contadorHorarios">
+                Bloques reservados esta semana: 0
+            </div>
+</section>
+</div>
+</main>
+
+<script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/sesiones.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script></body>
+</html>

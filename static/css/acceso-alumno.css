@@ -1,0 +1,150 @@
+
+        :root {
+            --color-azul: #1d4ed8;
+            --color-azul-hover: #1e40af;
+            --color-verde: #16a34a;
+            --color-verde-hover: #15803d;
+            --color-gris: #6b7280;
+            --color-gris-hover: #4b5563;
+            --color-blanco: #ffffff;
+            --color-necesario: #1f2937;
+            --color-borde: #d1d5db;
+            --color-error: #dc2626;
+            --color-exito: #16a34a;
+            --color-advertencia: #ca8a04;
+            --color-info: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background-color: var(--color-blanco);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .isotipo-container {
+            margin-bottom: 15px;
+        }
+
+        .isotipo-placeholder {
+            width: 80px;
+            height: 80px;
+            background-color: #e5e7eb;
+            color: var(--color-gris);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: var(--color-azul);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--color-gris);
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--color-necesario);
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 16px;
+            text-align: center;
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--color-azul);
+        }
+
+        .message {
+            font-size: 12px;
+            min-height: 25px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+            color: white;
+        }
+
+        .btn-registrar {
+            background-color: var(--color-azul);
+        }
+        .btn-registrar:hover { background-color: var(--color-azul-hover); }
+
+        .btn-entrar {
+            background-color: var(--color-verde);
+        }
+        .btn-entrar:hover { background-color: var(--color-verde-hover); }
+
+        .btn-invitado {
+            width: 100%;
+            background-color: transparent;
+            color: var(--color-gris);
+            border: 1px solid var(--color-gris);
+        }
+        .btn-invitado:hover {
+            background-color: #f9fafb;
+            color: var(--color-gris-hover);
+            border-color: var(--color-gris-hover);
+        }
+    
+
+/* Ajuste al incluir el menú MVC: formularios centrados debajo de la navegación. */
+body { display: block; padding: 0; min-height: 100vh; }
+body > .card, body > .contenedor, body > .container, body > main { margin: 32px auto; }

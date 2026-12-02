@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CGTI - Gestión de Usuarios</title>
+
+<link href="{{ url_for('static', filename='css/usuarios.css') }}" rel="stylesheet"/><link href="{{ url_for('static', filename='css/comun.css') }}" rel="stylesheet"/></head>
+<body><nav aria-label="Navegación de BitaSys" class="bs-navegacion"><a class="bs-marca" href="../index.html">BitaSys · CGTI</a><div class="bs-enlaces"><a href="../index.html">Inicio</a><a href="acceso-alumno.html">Acceso alumno</a><a href="sesiones.html">Sesiones</a><a aria-current="page" href="usuarios.html">Usuarios</a><a href="equipos.html">Equipos</a><a href="horarios.html">Horarios</a><a href="laboratorios.html">Laboratorios</a><a href="software.html">Software</a><a href="bitacora.html">Bitácora</a></div></nav>
+<header class="barra-superior">
+<div aria-label="Logotipo de ejemplo" class="logo">UTNG</div>
+<div>
+<h1>MÓDULO DE USUARIOS</h1>
+<p>Administración y consulta de cuentas registradas en el sistema</p>
+</div>
+</header>
+<main>
+<section aria-label="Información del usuario activo" class="panel-admin">
+<span>Usuario activo: <strong id="nombre-admin"></strong></span>
+<span class="rol-activo">Rol: <strong id="rol-admin"></strong></span>
+</section>
+<section aria-label="Filtros de usuarios" class="panel-filtros">
+<div class="fila-filtros">
+<div class="campo">
+<label for="filtro-rol">Rol:</label>
+<select id="filtro-rol">
+<option>Todos</option>
+<option>ALUMNO</option>
+<option>ADMINISTRADOR</option>
+<option>SUPERADMINISTRADOR</option>
+<option>OBSERVADOR</option>
+</select>
+</div>
+<div class="campo campo-busqueda">
+<label for="busqueda">Buscar por matrícula, nombre o apellido:</label>
+<input id="busqueda" placeholder="Escribe para buscar..." type="search"/>
+</div>
+<button class="btn-gris btn-limpiar" id="limpiar">Limpiar filtros</button>
+</div>
+<div class="fila-filtros">
+<div class="campo">
+<label for="filtro-area">Área:</label>
+<select id="filtro-area">
+<option>Todas las áreas</option>
+</select>
+</div>
+<div class="campo">
+<label for="filtro-carrera">Carrera:</label>
+<select id="filtro-carrera">
+<option>Todas las carreras</option>
+</select>
+</div>
+</div>
+<div class="nota-demo">
+            Esta versión utiliza registros de demostración. Los cambios se mantienen
+            solamente en la memoria de esta página.
+        </div>
+</section>
+<section aria-label="Listado de usuarios" class="panel-tabla">
+<div class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+<th class="centro" id="encabezado-seleccion">Sel.</th>
+<th>Matrícula</th>
+<th>Nombre</th>
+<th>Apellido</th>
+<th>Rol</th>
+<th>Área</th>
+<th>Carrera</th>
+<th>Cuatrimestre</th>
+<th>Grupo</th>
+</tr>
+</thead>
+<tbody id="cuerpo-tabla"></tbody>
+</table>
+<div class="sin-resultados oculto" id="sin-resultados">
+                No se encontraron usuarios con los filtros seleccionados.
+            </div>
+</div>
+<div class="acciones-tabla">
+<span aria-live="polite" id="contador">Mostrando 0 usuarios</span>
+<div class="botones-tabla">
+<button class="btn-verde solo-super" id="nuevo">Nuevo usuario</button>
+<button class="btn-gris solo-super" id="seleccionar-todos">Seleccionar todos</button>
+<button class="btn-gris solo-super" id="quitar-seleccion">Quitar selección</button>
+<button class="btn-rojo solo-super" id="eliminar">Eliminar seleccionados</button>
+<button class="btn-azul" id="regresar">Regresar</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="barra-estado">
+<span id="modo-admin"></span>
+      |   F5: Refrescar   |   Esc: Regresar
+</footer>
+<div aria-live="polite" class="mensaje oculto" id="mensaje" role="status"></div>
+<dialog id="dialogo-eliminar">
+<h2>Confirmar eliminación</h2>
+<p id="texto-confirmacion"></p>
+<ul id="lista-eliminar"></ul>
+<p>¿Deseas continuar con la eliminación de estos usuarios?</p>
+<div class="dialog-acciones">
+<button class="btn-gris" id="cancelar-eliminar">Cancelar</button>
+<button class="btn-rojo" id="confirmar-eliminar">Sí, eliminar</button>
+</div>
+</dialog>
+
+<script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/usuarios.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script></body>
+</html>

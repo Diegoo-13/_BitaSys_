@@ -1,0 +1,451 @@
+
+    :root {
+      --azul-oscuro: #182b49;
+      --azul: #2980b9;
+      --azul-claro: #e1ecfa;
+      --verde: #198754;
+      --rojo: #e74c3c;
+      --dorado: #c99a20;
+      --gris-fondo: #f2f5f8;
+      --gris-borde: #d9e0e7;
+      --gris-texto: #667085;
+      --blanco: #ffffff;
+      --negro: #202a35;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--gris-fondo);
+      color: var(--negro);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      transition: opacity .15s, transform .15s;
+    }
+
+    button:hover {
+      opacity: .88;
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #80bfff;
+      outline-offset: 2px;
+    }
+
+    .barra-superior {
+      min-height: 80px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: white;
+      background: linear-gradient(105deg, var(--azul-oscuro), var(--azul));
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.8);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .titulo {
+      margin: 0 0 5px;
+      font-size: 23px;
+    }
+
+    .subtitulo {
+      margin: 0;
+      color: #d7e6f5;
+      font-size: 12px;
+    }
+
+    .usuario {
+      color: #d7e6f5;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .contenido {
+      padding: 18px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .paneles {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      min-width: 0;
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(20,40,60,.04);
+    }
+
+    .filtros {
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border-bottom: 1px solid var(--gris-borde);
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 8px 10px;
+      color: var(--negro);
+      background: white;
+      border: 1px solid var(--gris-borde);
+      border-radius: 7px;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--azul);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(41,128,185,.12);
+    }
+
+    .boton-gris {
+      background: #e9edf2;
+      color: var(--negro);
+    }
+
+    .boton-azul {
+      background: var(--azul);
+      color: white;
+    }
+
+    .boton-verde {
+      background: var(--verde);
+      color: white;
+    }
+
+    .boton-rojo {
+      background: var(--rojo);
+      color: white;
+    }
+
+    .boton-dorado {
+      background: var(--dorado);
+      color: white;
+    }
+
+    .tabla-contenedor {
+      overflow: auto;
+      max-height: 580px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eef2f6;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #e8edf2;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      font-size: 13px;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: #f6f9fc;
+    }
+
+    tbody tr.seleccionada {
+      background: var(--azul-claro);
+    }
+
+    .sin-resultados {
+      padding: 28px 12px;
+      text-align: center;
+      color: var(--gris-texto);
+    }
+
+    .pie-tabla {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .contador {
+      color: var(--gris-texto);
+      font-size: 13px;
+    }
+
+    .acciones-tabla {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .acciones-tabla button {
+      padding: 9px 12px;
+    }
+
+    .formulario {
+      padding: 20px;
+    }
+
+    .formulario h2 {
+      margin: 0 0 10px;
+      color: var(--azul);
+      font-size: 20px;
+    }
+
+    .modo-edicion {
+      min-height: 20px;
+      margin-bottom: 14px;
+      color: var(--dorado);
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .campo-formulario {
+      margin-bottom: 16px;
+    }
+
+    .campo-formulario label {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .lista-laboratorios {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid var(--gris-borde);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    .opcion-lab {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .opcion-lab input {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .ayuda {
+      margin: 6px 0 0;
+      color: var(--gris-texto);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #mensaje {
+      min-height: 40px;
+      margin: 10px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    #mensaje.error {
+      color: #c62828;
+    }
+
+    #mensaje.exito {
+      color: var(--verde);
+    }
+
+    #mensaje.info {
+      color: var(--azul);
+    }
+
+    .botones-formulario {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .botones-formulario button,
+    .regresar {
+      width: 100%;
+      min-height: 38px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .barra-inferior {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--gris-borde);
+      color: var(--gris-texto);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .solo-lectura {
+      display: none;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      background: #eaf3ff;
+      color: #15538a;
+    }
+
+    dialog {
+      width: min(430px, calc(100% - 30px));
+      border: none;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 15px 60px rgba(0,0,0,.25);
+    }
+
+    dialog::backdrop {
+      background: rgba(16, 28, 44, .55);
+    }
+
+    dialog h2 {
+      margin-top: 0;
+      color: var(--rojo);
+    }
+
+    .detalle-eliminar {
+      padding: 12px;
+      background: #f6f8fa;
+      border-radius: 8px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .acciones-dialogo {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .paneles {
+        grid-template-columns: 1fr;
+      }
+
+      .tabla-contenedor {
+        max-height: 420px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .barra-superior {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .usuario {
+        text-align: left;
+      }
+
+      .contenido {
+        padding: 10px;
+      }
+
+      .filtros {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .filtros .control {
+        width: 100%;
+      }
+
+      .pie-tabla {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        font-size: 12px;
+      }
+
+      .titulo {
+        font-size: 20px;
+      }
+    }
+  

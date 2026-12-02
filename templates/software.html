@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Software - CGTI</title>
+
+<link href="{{ url_for('static', filename='css/software.css') }}" rel="stylesheet"/><link href="{{ url_for('static', filename='css/comun.css') }}" rel="stylesheet"/></head>
+<body><nav aria-label="Navegación de BitaSys" class="bs-navegacion"><a class="bs-marca" href="../index.html">BitaSys · CGTI</a><div class="bs-enlaces"><a href="../index.html">Inicio</a><a href="acceso-alumno.html">Acceso alumno</a><a href="sesiones.html">Sesiones</a><a href="usuarios.html">Usuarios</a><a href="equipos.html">Equipos</a><a href="horarios.html">Horarios</a><a href="laboratorios.html">Laboratorios</a><a aria-current="page" href="software.html">Software</a><a href="bitacora.html">Bitácora</a></div></nav>
+<header class="barra-superior">
+<div class="marca">
+<div aria-label="Logotipo CGTI" class="logo">CGTI</div>
+<div>
+<h1 class="titulo">Gestión de Software</h1>
+<p class="subtitulo">Administración de programas por laboratorio</p>
+</div>
+</div>
+<div class="usuario">
+<span id="nombreAdministrador">Administrador: Usuario de demostración</span>
+</div>
+</header>
+<main class="contenido">
+<div class="solo-lectura" id="avisoLectura" role="status">
+      Modo solo lectura: no puedes crear, modificar ni eliminar software.
+    </div>
+<div class="paneles">
+<!-- Panel izquierdo: filtros y tabla -->
+<section aria-label="Listado de software" class="panel">
+<div class="filtros">
+<div class="control">
+<label for="filtroLab">Laboratorio:</label>
+<select id="filtroLab">
+<option value="Todos">Todos</option>
+</select>
+</div>
+<div class="control">
+<label for="busqueda">Buscar software:</label>
+<input autocomplete="off" id="busqueda" placeholder="Escribe un nombre..." type="search"/>
+</div>
+<button class="boton-gris" id="btnLimpiarFiltros" title="Limpiar todos los filtros" type="button">
+            Limpiar
+          </button>
+</div>
+<div class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Nombre Software</th>
+<th scope="col">Laboratorios Asignados</th>
+</tr>
+</thead>
+<tbody id="cuerpoTabla"></tbody>
+</table>
+<div class="sin-resultados oculto" id="sinResultados">
+            No se encontraron programas.
+          </div>
+</div>
+<div class="pie-tabla">
+<span class="contador" id="contador">Mostrando 0 programas</span>
+<div class="acciones-tabla">
+<button class="boton-azul" id="btnEditar" type="button">
+              Editar
+            </button>
+<button class="boton-rojo" id="btnEliminar" type="button">
+              Eliminar
+            </button>
+</div>
+</div>
+</section>
+<!-- Panel derecho: formulario -->
+<section aria-label="Formulario de software" class="panel formulario">
+<h2>Datos del Software</h2>
+<div class="modo-edicion" id="modoEdicion"></div>
+<form id="formSoftware">
+<div class="campo-formulario">
+<label for="nombreSoftware">Nombre del software: *</label>
+<input id="nombreSoftware" maxlength="120" placeholder="Ej. VS Code, NetBeans, Packet Tracer" required="" type="text"/>
+</div>
+<div class="campo-formulario">
+<label>Asignar a laboratorios:</label>
+<div class="lista-laboratorios" id="listaLaboratorios"></div>
+<p class="ayuda">
+              Puedes seleccionar uno o varios laboratorios.
+            </p>
+</div>
+<p aria-live="polite" id="mensaje" role="status"></p>
+<div class="botones-formulario">
+<button class="boton-verde" id="btnGuardar" type="submit">
+              Guardar Software
+            </button>
+<button class="boton-dorado oculto" id="btnCancelar" type="button">
+              Cancelar Edición
+            </button>
+<button class="boton-azul" id="btnRegresar" type="button">
+              Regresar al Menú
+            </button>
+</div>
+</form>
+</section>
+</div>
+<footer class="barra-inferior">
+      Doble clic: Editar fila   |  
+      Ctrl + G: Guardar   |  
+      Esc: Cancelar edición   |  
+      F5: Actualizar
+    </footer>
+</main>
+<!-- Diálogo de confirmación de eliminación -->
+<dialog id="dialogoEliminar">
+<h2>Confirmar eliminación</h2>
+<p>¿Estás seguro de que deseas eliminar este software?</p>
+<div class="detalle-eliminar" id="detalleEliminar"></div>
+<div class="acciones-dialogo">
+<button class="boton-rojo" id="btnConfirmarEliminar" type="button">
+        Sí, eliminar
+      </button>
+<button class="boton-gris" id="btnCancelarEliminar" type="button">
+        Cancelar
+      </button>
+</div>
+</dialog>
+
+<script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/software.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script></body>
+</html>

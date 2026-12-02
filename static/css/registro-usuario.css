@@ -1,0 +1,193 @@
+
+    :root {
+      --verde: #198754;
+      --azul: #0879c9;
+      --blanco: #ffffff;
+      --negro: #202124;
+      --fondo: #f2f5f7;
+      --borde: #d4dbe2;
+      --error: #d93025;
+      --exito: #198754;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--fondo);
+      color: var(--negro);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 490px;
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 24px 30px 28px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.10);
+    }
+
+    .encabezado {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .isotipo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: white;
+      background: var(--verde);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .encabezado h1 {
+      margin: 0;
+      font-size: 25px;
+      text-align: center;
+    }
+
+    .campo {
+      margin-bottom: 16px;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 41px;
+      padding: 9px 11px;
+      border: 1px solid var(--borde);
+      border-radius: 7px;
+      background: white;
+      color: var(--negro);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--azul);
+      box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.13);
+    }
+
+    .nota {
+      margin-top: 5px;
+      color: #626b75;
+      font-size: 12px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    #mensaje {
+      min-height: 22px;
+      margin: 8px 0 15px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    #mensaje.error {
+      color: var(--error);
+    }
+
+    #mensaje.exito {
+      color: var(--exito);
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    button {
+      min-width: 135px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 22px;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #202124;
+      outline-offset: 3px;
+    }
+
+    .guardar {
+      background: var(--verde);
+    }
+
+    .cancelar {
+      background: var(--azul);
+    }
+
+    @media (max-width: 430px) {
+      .contenedor {
+        padding: 22px 18px;
+      }
+
+      .fila {
+        gap: 12px;
+      }
+
+      .encabezado h1 {
+        font-size: 22px;
+      }
+
+      .botones {
+        gap: 10px;
+      }
+
+      button {
+        min-width: 0;
+        flex: 1;
+      }
+    }
+  
+
+/* Ajuste al incluir el menú MVC: formularios centrados debajo de la navegación. */
+body { display: block; padding: 0; min-height: 100vh; }
+body > .card, body > .contenedor, body > .container, body > main { margin: 32px auto; }

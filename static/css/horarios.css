@@ -1,0 +1,266 @@
+
+:root {
+    --azul: #182B49;
+    --azul-claro: #2980B9;
+    --verde: #00A887;
+    --rojo: #E74C3C;
+    --blanco: #FFFFFF;
+    --gris: #8B8D8D;
+    --fondo: #F5F5F5;
+    --borde: #DCE0E6;
+    --exito: #2ECC71;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: #222;
+}
+
+header {
+    background: linear-gradient(100deg, var(--azul), var(--azul-claro));
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0 0 7px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+    color: #D7E6F5;
+    font-size: 13px;
+}
+
+.usuario {
+    color: #D7E6F5;
+    font-size: 13px;
+}
+
+main {
+    padding: 20px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.filtros {
+    background: white;
+    padding: 18px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+select {
+    padding: 10px;
+    min-width: 150px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+select:focus {
+    outline: 2px solid var(--verde);
+}
+
+#mensaje {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tabla-contenedor {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+thead {
+    background: #F5F5F5;
+}
+
+th {
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--borde);
+    font-size: 13px;
+}
+
+th:first-child {
+    width: 85px;
+}
+
+td {
+    height: 38px;
+    padding: 5px;
+    border-bottom: 1px solid #E9ECEF;
+    border-right: 1px solid #F0F0F0;
+    text-align: center;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+td.hora {
+    background: #FAFAFA;
+    font-weight: bold;
+}
+
+td.bloqueado {
+    background: #E4F5F0;
+    color: #08785F;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+td.bloqueado:hover {
+    background: #C7EDE3;
+}
+
+td.seleccionado {
+    outline: 2px solid var(--azul-claro);
+    outline-offset: -2px;
+}
+
+.contador {
+    padding: 13px;
+    color: var(--gris);
+    font-size: 13px;
+    background: #F5F5F5;
+    border-top: 1px solid var(--borde);
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+button, .boton-archivo {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover, .boton-archivo:hover {
+    filter: brightness(0.88);
+    transform: translateY(-1px);
+}
+
+button:focus-visible, .boton-archivo:focus-visible {
+    outline: 3px solid #3498DB;
+    outline-offset: 3px;
+}
+
+.btn-verde, .boton-archivo {
+    background: var(--verde);
+}
+
+.btn-rojo {
+    background: var(--rojo);
+}
+
+.btn-azul {
+    background: #003B9A;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.ayuda {
+    color: var(--gris);
+    font-size: 12px;
+    text-align: center;
+    padding: 12px;
+}
+
+footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    color: var(--gris);
+    background: #FAFAFA;
+}
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 420px;
+    width: calc(100% - 30px);
+    box-shadow: 0 10px 40px #0003;
+}
+
+dialog::backdrop {
+    background: #0007;
+}
+
+dialog h2 {
+    color: var(--rojo);
+    margin-top: 0;
+}
+
+.dialog-acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .filtros {
+        align-items: stretch;
+    }
+
+    select {
+        width: 100%;
+    }
+}
+

@@ -1,0 +1,384 @@
+
+:root {
+    --azul-oscuro: #182b49;
+    --azul: #2980b9;
+    --azul-boton: #2471a3;
+    --verde: #239b56;
+    --rojo: #e74c3c;
+    --gris-fondo: #f3f5f8;
+    --gris-borde: #dce2e9;
+    --gris-texto: #657080;
+    --blanco: #ffffff;
+    --negro: #202936;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gris-fondo);
+    color: var(--negro);
+    font-size: 14px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: opacity .2s, transform .2s;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #85c1e9;
+    outline-offset: 2px;
+}
+
+.barra-superior {
+    min-height: 80px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    background: linear-gradient(100deg, var(--azul-oscuro), var(--azul));
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    background: white;
+    color: var(--azul-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.barra-superior h1 {
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.barra-superior p {
+    margin: 0;
+    color: #d7e6f5;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1600px;
+    margin: auto;
+    padding: 18px;
+}
+
+.panel-admin,
+.panel-filtros,
+.panel-tabla {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 10px;
+}
+
+.panel-admin {
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.panel-admin strong {
+    font-weight: 700;
+}
+
+.rol-activo {
+    color: var(--azul-boton);
+}
+
+.panel-filtros {
+    padding: 15px;
+    margin-bottom: 16px;
+}
+
+.fila-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    align-items: end;
+}
+
+.fila-filtros + .fila-filtros {
+    margin-top: 13px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 160px;
+    min-width: 145px;
+}
+
+.campo label {
+    font-weight: bold;
+    color: #384454;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #cbd3de;
+    border-radius: 7px;
+    background: white;
+    color: var(--negro);
+}
+
+.campo-busqueda {
+    flex: 2 1 240px;
+}
+
+.btn-gris {
+    background: #e9edf2;
+    color: var(--negro);
+}
+
+.btn-verde {
+    background: var(--verde);
+    color: white;
+}
+
+.btn-rojo {
+    background: var(--rojo);
+    color: white;
+}
+
+.btn-azul {
+    background: var(--azul-boton);
+    color: white;
+}
+
+.btn-limpiar {
+    height: 38px;
+}
+
+.panel-tabla {
+    overflow: hidden;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1050px;
+}
+
+thead {
+    background: #eef1f5;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--gris-borde);
+    white-space: nowrap;
+}
+
+th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    color: #394454;
+}
+
+tbody tr:hover {
+    background: #f5f9ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.centro {
+    text-align: center;
+}
+
+.checkbox-usuario {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: var(--azul-boton);
+}
+
+.etiqueta-rol {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 12px;
+    background: #e8f1fb;
+    color: #245b8f;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.etiqueta-rol.alumno {
+    background: #e5f6eb;
+    color: #247342;
+}
+
+.etiqueta-rol.observador {
+    background: #fff0d9;
+    color: #895a13;
+}
+
+.sin-resultados {
+    padding: 30px;
+    text-align: center;
+    color: var(--gris-texto);
+}
+
+.acciones-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: #f3f5f8;
+    border-top: 1px solid var(--gris-borde);
+}
+
+#contador {
+    color: var(--gris-texto);
+    padding-left: 4px;
+}
+
+.botones-tabla {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.barra-estado {
+    background: #e9edf2;
+    border-top: 1px solid var(--gris-borde);
+    padding: 9px 18px;
+    color: var(--gris-texto);
+    font-size: 12px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.mensaje {
+    position: fixed;
+    right: 18px;
+    bottom: 48px;
+    max-width: 400px;
+    padding: 14px 18px;
+    background: #202936;
+    color: white;
+    border-radius: 9px;
+    box-shadow: 0 5px 18px #0002;
+    z-index: 20;
+}
+
+dialog {
+    width: min(500px, calc(100% - 30px));
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 15px 45px #0003;
+}
+
+dialog::backdrop {
+    background: #182b4980;
+}
+
+dialog h2 {
+    margin-top: 0;
+    color: var(--rojo);
+}
+
+.dialog-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#lista-eliminar {
+    padding-left: 24px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.nota-demo {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff7e5;
+    color: #72551b;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .barra-superior {
+        padding: 12px;
+    }
+
+    .barra-superior h1 {
+        font-size: 17px;
+    }
+
+    .barra-superior p {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .acciones-tabla {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .botones-tabla {
+        justify-content: flex-start;
+    }
+
+    .botones-tabla button {
+        font-size: 12px;
+        padding: 9px;
+    }
+}
+

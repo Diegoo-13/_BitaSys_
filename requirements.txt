@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+reportlab>=4.0,<5
+pyodbc>=5.0,<6
+waitress>=3.0,<4
+gunicorn>=22,<24; sys_platform != "win32"

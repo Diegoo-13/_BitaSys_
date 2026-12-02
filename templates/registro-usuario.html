@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nuevo Usuario - CGTI</title>
+
+<link href="{{ url_for('static', filename='css/registro-usuario.css') }}" rel="stylesheet"/><link href="{{ url_for('static', filename='css/comun.css') }}" rel="stylesheet"/></head>
+<body><nav aria-label="Navegación de BitaSys" class="bs-navegacion"><a class="bs-marca" href="../index.html">BitaSys · CGTI</a><div class="bs-enlaces"><a href="../index.html">Inicio</a><a href="acceso-alumno.html">Acceso alumno</a><a href="sesiones.html">Sesiones</a><a href="usuarios.html">Usuarios</a><a href="equipos.html">Equipos</a><a href="horarios.html">Horarios</a><a href="laboratorios.html">Laboratorios</a><a href="software.html">Software</a><a href="bitacora.html">Bitácora</a></div></nav>
+<main class="contenedor">
+<header class="encabezado">
+<div aria-label="CGTI" class="isotipo">CGTI</div>
+<h1>Nuevo Usuario</h1>
+</header>
+<form id="formulario" novalidate="">
+<div class="campo">
+<label for="nombre">Nombres: *</label>
+<input autocomplete="given-name" id="nombre" maxlength="80" name="nombre" required="" type="text"/>
+</div>
+<div class="fila">
+<div class="campo">
+<label for="paterno">Apellido paterno: *</label>
+<input autocomplete="family-name" id="paterno" maxlength="60" name="paterno" required="" type="text"/>
+</div>
+<div class="campo">
+<label for="materno">Apellido materno:</label>
+<input id="materno" maxlength="60" name="materno" type="text"/>
+</div>
+</div>
+<div class="fila">
+<div class="campo">
+<label for="telefono">Teléfono:</label>
+<input id="telefono" inputmode="numeric" maxlength="10" name="telefono" placeholder="10 dígitos" type="tel"/>
+<div class="nota">Opcional</div>
+</div>
+<div class="campo">
+<label for="matricula">Matrícula: *</label>
+<input id="matricula" inputmode="numeric" maxlength="10" name="matricula" placeholder="10 dígitos" required="" type="text"/>
+</div>
+</div>
+<div class="campo">
+<label for="rol">Rol: *</label>
+<select id="rol" name="rol">
+<option value="ALUMNO">ALUMNO</option>
+<option value="DOCENTE">DOCENTE</option>
+<option value="ADMINISTRADOR">ADMINISTRADOR</option>
+<option value="SUPERADMINISTRADOR">SUPERADMINISTRADOR</option>
+<option value="OBSERVADOR">OBSERVADOR</option>
+</select>
+</div>
+<section id="camposAlumno">
+<div class="campo">
+<label for="area">Área: *</label>
+<select id="area" name="area">
+<option value="">-- Selecciona un área --</option>
+</select>
+</div>
+<div class="campo">
+<label for="carrera">Carrera: *</label>
+<select id="carrera" name="carrera">
+<option value="">-- Selecciona una carrera --</option>
+</select>
+</div>
+<div class="fila">
+<div class="campo">
+<label for="cuatrimestre">Cuatrimestre: *</label>
+<select id="cuatrimestre" name="cuatrimestre">
+<option value="">-- Seleccionar --</option>
+</select>
+</div>
+<div class="campo">
+<label for="grupo">Grupo: *</label>
+<input id="grupo" maxlength="10" name="grupo" placeholder="Ej. A" type="text"/>
+</div>
+</div>
+</section>
+<p aria-live="polite" id="mensaje" role="status"></p>
+<div class="botones">
+<button class="guardar" type="submit">Guardar</button>
+<button class="cancelar" id="btnCancelar" type="button">
+          Cancelar
+        </button>
+</div>
+</form>
+</main>
+
+<script src="{{ url_for('static', filename='js/modelos/cliente_api.js') }}"></script><script>
+BitaSys.iniciar().then(() => {
+ const s=document.createElement("script");
+ s.src="{{ url_for('static', filename='js/controladores/registro-usuario.js') }}";
+ document.body.appendChild(s);
+}).catch(e=>{console.error(e);document.body.insertAdjacentHTML("beforeend","<p style=\"color:red;padding:15px\">No se pudo cargar la información desde Flask.</p>");});
+</script></body>
+</html>
